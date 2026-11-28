@@ -1,19 +1,246 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:background="@color/bg_cream"
+    android:orientation="vertical"
+    android:padding="12dp">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <!-- Header Profil -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:background="@color/card_white"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="10dp">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <ImageView
+            android:id="@+id/ivProfile"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:contentDescription="@string/profile_photo_desc"
+            android:scaleType="centerCrop"
+            android:src="@drawable/foto_profil" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/creator_name"
+                android:textColor="@color/text_dark"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvNim"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/creator_nim"
+                android:textColor="@color/text_muted"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Area Karakter MrPotato -->
+    <FrameLayout
+        android:id="@+id/potatoCanvas"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:layout_weight="1"
+        android:background="@color/card_white"
+        android:padding="8dp">
+
+        <ImageView
+            android:id="@+id/ivBody"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/img_body_desc"
+            android:scaleType="fitCenter"
+            android:src="@drawable/body" />
+
+        <ImageView
+            android:id="@+id/ivEars"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/img_ears_desc"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ears"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/ivArms"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/img_arms_desc"
+            android:scaleType="fitCenter"
+            android:src="@drawable/arms"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/ivShoes"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/img_shoes_desc"
+            android:scaleType="fitCenter"
+            android:src="@drawable/shoes"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/ivEyes"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/img_eyes_desc"
+            android:scaleType="fitCenter"
+            android:src="@drawable/eyes"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/ivEyebrows"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/img_eyebrows_desc"
+            android:scaleType="fitCenter"
+            android:src="@drawable/eyebrows"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/ivNose"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/img_nose_desc"
+            android:scaleType="fitCenter"
+            android:src="@drawable/nose"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/ivMustache"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/img_mustache_desc"
+            android:scaleType="fitCenter"
+            android:src="@drawable/mustache"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/ivMouth"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/img_mouth_desc"
+            android:scaleType="fitCenter"
+            android:src="@drawable/mouth"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/ivGlasses"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/img_glasses_desc"
+            android:scaleType="fitCenter"
+            android:src="@drawable/glasses"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/ivHat"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/img_hat_desc"
+            android:scaleType="fitCenter"
+            android:src="@drawable/hat"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- Daftar 10 CheckBox Bagian Tubuh -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:background="@color/card_white"
+        android:padding="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <CheckBox
+                android:id="@+id/cbArms"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/part_arms"
+                android:textColor="@color/text_dark" />
+
+            <CheckBox
+                android:id="@+id/cbEars"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/part_ears"
+                android:textColor="@color/text_dark" />
+
+            <CheckBox
+                android:id="@+id/cbEyes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/part_eyes"
+                android:textColor="@color/text_dark" />
+
+            <CheckBox
+                android:id="@+id/cbEyebrows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/part_eyebrows"
+                android:textColor="@color/text_dark" />
+
+            <CheckBox
+                android:id="@+id/cbGlasses"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/part_glasses"
+                android:textColor="@color/text_dark" />
+
+            <CheckBox
+                android:id="@+id/cbHat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/part_hat"
+                android:textColor="@color/text_dark" />
+
+            <CheckBox
+                android:id="@+id/cbMouth"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/part_mouth"
+                android:textColor="@color/text_dark" />
+
+            <CheckBox
+                android:id="@+id/cbMustache"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/part_mustache"
+                android:textColor="@color/text_dark" />
+
+            <CheckBox
+                android:id="@+id/cbNose"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/part_nose"
+                android:textColor="@color/text_dark" />
+
+            <CheckBox
+                android:id="@+id/cbShoes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/part_shoes"
+                android:textColor="@color/text_dark" />
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>
