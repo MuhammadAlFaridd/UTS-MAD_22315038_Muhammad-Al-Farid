@@ -1,3 +1,29 @@
 <resources>
     <string name="app_name">MrPotato</string>
+    <string name="creator_name">Muhammad Al Farid</string>
+    <string name="creator_nim">22315038</string>
+    <string name="profile_photo_desc">Foto profil pembuat aplikasi</string>
+
+    <string name="part_arms">Arms</string>
+    <string name="part_ears">Ears</string>
+    <string name="part_eyes">Eyes</string>
+    <string name="part_eyebrows">Eyebrows</string>
+    <string name="part_glasses">Glasses</string>
+    <string name="part_hat">Hat</string>
+    <string name="part_mouth">Mouth</string>
+    <string name="part_mustache">Mustache</string>
+    <string name="part_nose">Nose</string>
+    <string name="part_shoes">Shoes</string>
+
+    <string name="img_body_desc">Badan kentang MrPotato</string>
+    <string name="img_arms_desc">Lengan MrPotato</string>
+    <string name="img_ears_desc">Telinga MrPotato</string>
+    <string name="img_eyes_desc">Mata MrPotato</string>
+    <string name="img_eyebrows_desc">Alis MrPotato</string>
+    <string name="img_glasses_desc">Kacamata MrPotato</string>
+    <string name="img_hat_desc">Topi MrPotato</string>
+    <string name="img_mouth_desc">Mulut MrPotato</string>
+    <string name="img_mustache_desc">Kumis MrPotato</string>
+    <string name="img_nose_desc">Hidung MrPotato</string>
+    <string name="img_shoes_desc">Sepatu MrPotato</string>
 </resources>
