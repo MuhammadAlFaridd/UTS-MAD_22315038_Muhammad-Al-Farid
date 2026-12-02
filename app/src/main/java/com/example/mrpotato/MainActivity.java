@@ -2,7 +2,6 @@ package com.example.mrpotato;
 
 import android.os.Bundle;
 import android.util.Log;
-import android.view.View;
 import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -12,37 +11,67 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 /**
- * Activity utama aplikasi MrPotato yang mengatur visibilitas bagian tubuh
- * melalui CheckBox, menampilkan Toast dan Log.d, serta mencatat siklus hidup.
+ - Activity utama aplikasi MrPotato yang mengatur visibilitas bagian tubuh
+ - karakter menggunakan CheckBox, menyimpan state saat rotasi layar, serta
+ - mencatat umpan balik Toast dan Logcat.
  */
 public class MainActivity extends AppCompatActivity {
 
     private static final String TAG = "MrPotatoActivity";
+    private static final String KEY_CHECKED_STATES = "checked_states";
 
-    // Konstanta kunci penyimpanan status CheckBox saat rotasi layar
-    private static final String KEY_ARMS = "key_arms";
-    private static final String KEY_EARS = "key_ears";
-    private static final String KEY_EYES = "key_eyes";
-    private static final String KEY_EYEBROWS = "key_eyebrows";
-    private static final String KEY_GLASSES = "key_glasses";
-    private static final String KEY_HAT = "key_hat";
-    private static final String KEY_MOUTH = "key_mouth";
-    private static final String KEY_MUSTACHE = "key_mustache";
-    private static final String KEY_NOSE = "key_nose";
-    private static final String KEY_SHOES = "key_shoes";
+    private CheckBox cbSelectAll;
+    private TextView tvVisibleCount;
+    private Toast currentToast;
 
-    // Komponen identitas
-    private ImageView ivProfile;
-    private TextView tvName;
-    private TextView tvNim;
+    // Urutan ID CheckBox, ImageView, dan partLabels harus sejajar berdasarkan indeks
+    private final int[] checkBoxIds = {
+            R.id.cbArms,
+            R.id.cbEars,
+            R.id.cbEyes,
+            R.id.cbEyebrows,
+            R.id.cbGlasses,
+            R.id.cbHat,
+            R.id.cbMouth,
+            R.id.cbMustache,
+            R.id.cbNose,
+            R.id.cbShoes
+    };
 
-    // ImageView bagian tubuh MrPotato (ivBody selalu tampil)
-    private ImageView ivBody, ivArms, ivEars, ivEyes, ivEyebrows, ivGlasses;
-    private ImageView ivHat, ivMouth, ivMustache, ivNose, ivShoes;
+    private final int[] imageViewIds = {
+            R.id.ivArms,
+            R.id.ivEars,
+            R.id.ivEyes,
+            R.id.ivEyebrows,
+            R.id.ivGlasses,
+            R.id.ivHat,
+            R.id.ivMouth,
+            R.id.ivMustache,
+            R.id.ivNose,
+            R.id.ivShoes
+    };
 
-    // CheckBox untuk 10 bagian tubuh selain badan
-    private CheckBox cbArms, cbEars, cbEyes, cbEyebrows, cbGlasses;
-    private CheckBox cbHat, cbMouth, cbMustache, cbNose, cbShoes;
+    // Penamaan tersendiri untuk tiap bagian tubuh pada Toast dan Log.d
+    private final String[] partLabels = {
+            "Arm",
+            "Ear",
+            "Eye",
+            "Eyebrow",
+            "Glasses",
+            "Hat",
+            "Mouth",
+            "Mustache",
+            "Nose",
+            "Shoes"
+    };
+
+    private CheckBox[] partCheckBoxes;
+    private ImageView[] partImageViews;
+
+    // Flag untuk mencegah loop tak berujung saat sinkronisasi CheckBox master & bagian
+    private boolean isUpdatingFromMaster = false;
+    private boolean isUpdatingFromParts = false;
+    private boolean isRestoringState = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,134 +79,155 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         Log.d(TAG, "onCreate dipanggil");
 
-        // Mengambil referensi seluruh View dari layout XML
-        bindViews();
-
-        // Mengatur kondisi awal (semua tercentang & tampil) atau memulihkan status tersimpan
-        initState(savedInstanceState);
-
-        // Memasang listener pada setiap CheckBox
-        setupListeners();
-    }
-
-    /**
-     * Menghubungkan seluruh komponen identitas, ImageView, dan CheckBox via findViewById.
-     */
-    private void bindViews() {
-        ivProfile = findViewById(R.id.ivProfile);
-        tvName = findViewById(R.id.tvName);
-        tvNim = findViewById(R.id.tvNim);
-
-        ivBody = findViewById(R.id.ivBody);
-        ivArms = findViewById(R.id.ivArms);
-        ivEars = findViewById(R.id.ivEars);
-        ivEyes = findViewById(R.id.ivEyes);
-        ivEyebrows = findViewById(R.id.ivEyebrows);
-        ivGlasses = findViewById(R.id.ivGlasses);
-        ivHat = findViewById(R.id.ivHat);
-        ivMouth = findViewById(R.id.ivMouth);
-        ivMustache = findViewById(R.id.ivMustache);
-        ivNose = findViewById(R.id.ivNose);
-        ivShoes = findViewById(R.id.ivShoes);
-
-        cbArms = findViewById(R.id.cbArms);
-        cbEars = findViewById(R.id.cbEars);
-        cbEyes = findViewById(R.id.cbEyes);
-        cbEyebrows = findViewById(R.id.cbEyebrows);
-        cbGlasses = findViewById(R.id.cbGlasses);
-        cbHat = findViewById(R.id.cbHat);
-        cbMouth = findViewById(R.id.cbMouth);
-        cbMustache = findViewById(R.id.cbMustache);
-        cbNose = findViewById(R.id.cbNose);
-        cbShoes = findViewById(R.id.cbShoes);
-    }
-
-    /**
-     * Mengatur keadaan awal (semua CheckBox tercentang) atau memulihkan state
-     * setelah perubahan konfigurasi seperti rotasi potret/lanskap.
-     */
-    private void initState(Bundle savedInstanceState) {
+        // Pengambilan view utama dan status counter
+        ImageView ivBody = findViewById(R.id.ivBody);
         if (ivBody != null) {
-            ivBody.setVisibility(View.VISIBLE);
+            ivBody.setVisibility(ImageView.VISIBLE);
         }
 
-        boolean armsChecked = savedInstanceState == null || savedInstanceState.getBoolean(KEY_ARMS, true);
-        boolean earsChecked = savedInstanceState == null || savedInstanceState.getBoolean(KEY_EARS, true);
-        boolean eyesChecked = savedInstanceState == null || savedInstanceState.getBoolean(KEY_EYES, true);
-        boolean eyebrowsChecked = savedInstanceState == null || savedInstanceState.getBoolean(KEY_EYEBROWS, true);
-        boolean glassesChecked = savedInstanceState == null || savedInstanceState.getBoolean(KEY_GLASSES, true);
-        boolean hatChecked = savedInstanceState == null || savedInstanceState.getBoolean(KEY_HAT, true);
-        boolean mouthChecked = savedInstanceState == null || savedInstanceState.getBoolean(KEY_MOUTH, true);
-        boolean mustacheChecked = savedInstanceState == null || savedInstanceState.getBoolean(KEY_MUSTACHE, true);
-        boolean noseChecked = savedInstanceState == null || savedInstanceState.getBoolean(KEY_NOSE, true);
-        boolean shoesChecked = savedInstanceState == null || savedInstanceState.getBoolean(KEY_SHOES, true);
+        cbSelectAll = findViewById(R.id.cbSelectAll);
+        tvVisibleCount = findViewById(R.id.tvVisibleCount);
 
-        applyPartState(cbArms, ivArms, armsChecked, null);
-        applyPartState(cbEars, ivEars, earsChecked, null);
-        applyPartState(cbEyes, ivEyes, eyesChecked, null);
-        applyPartState(cbEyebrows, ivEyebrows, eyebrowsChecked, null);
-        applyPartState(cbGlasses, ivGlasses, glassesChecked, null);
-        applyPartState(cbHat, ivHat, hatChecked, null);
-        applyPartState(cbMouth, ivMouth, mouthChecked, null);
-        applyPartState(cbMustache, ivMustache, mustacheChecked, null);
-        applyPartState(cbNose, ivNose, noseChecked, null);
-        applyPartState(cbShoes, ivShoes, shoesChecked, null);
+        int count = checkBoxIds.length;
+        partCheckBoxes = new CheckBox[count];
+        partImageViews = new ImageView[count];
+
+        boolean[] restoredStates = null;
+        if (savedInstanceState != null) {
+            restoredStates = savedInstanceState.getBooleanArray(KEY_CHECKED_STATES);
+        }
+
+        isRestoringState = true;
+
+        // Hubungkan tiap CheckBox dengan ImageView lalu pasang listener perubahannya
+        for (int i = 0; i < count; i++) {
+            partCheckBoxes[i] = findViewById(checkBoxIds[i]);
+            partImageViews[i] = findViewById(imageViewIds[i]);
+
+            final int index = i;
+            boolean isChecked = (restoredStates != null && restoredStates.length == count)
+                    ? restoredStates[i]
+                    : (partCheckBoxes[i] != null && partCheckBoxes[i].isChecked());
+
+            if (partCheckBoxes[i] != null) {
+                partCheckBoxes[i].setChecked(isChecked);
+            }
+            applyPartVisibility(index, isChecked);
+
+            if (partCheckBoxes[i] != null) {
+                partCheckBoxes[i].setOnCheckedChangeListener((buttonView, checked) -> {
+                    applyPartVisibility(index, checked);
+                    if (!isRestoringState && !isUpdatingFromMaster) {
+                        showPartFeedback(index, checked);
+                        syncSelectAllState();
+                    }
+                    updateVisibleCounter();
+                });
+            }
+        }
+
+        // Listener CheckBox master dengan penamaan Toast khusus yang lebih natural
+        if (cbSelectAll != null) {
+            cbSelectAll.setOnCheckedChangeListener((buttonView, isChecked) -> {
+                if (isRestoringState || isUpdatingFromParts) {
+                    return;
+                }
+                isUpdatingFromMaster = true;
+                for (int i = 0; i < partCheckBoxes.length; i++) {
+                    if (partCheckBoxes[i] != null) {
+                        partCheckBoxes[i].setChecked(isChecked);
+                    }
+                    applyPartVisibility(i, isChecked);
+                }
+                isUpdatingFromMaster = false;
+                updateVisibleCounter();
+
+                String pesanAll = getString(isChecked
+                        ? R.string.toast_all_shown
+                        : R.string.toast_all_hidden);
+                showInstantToast(pesanAll);
+                Log.d(TAG, "cbSelectAll -> " + (isChecked ? "ALL_CHECKED" : "ALL_UNCHECKED"));
+            });
+        }
+
+        syncSelectAllState();
+        updateVisibleCounter();
+        isRestoringState = false;
     }
 
     /**
-     * Memasang listener perubahan status pada seluruh CheckBox bagian tubuh.
+     - Menampilkan Toast terbaru dan membatalkan Toast sebelumnya agar tidak menumpuk.
      */
-    private void setupListeners() {
-        bindPartToggle(cbArms, ivArms, "Tangan");
-        bindPartToggle(cbEars, ivEars, "Telinga");
-        bindPartToggle(cbEyes, ivEyes, "Mata");
-        bindPartToggle(cbEyebrows, ivEyebrows, "Alis");
-        bindPartToggle(cbGlasses, ivGlasses, "Kacamata");
-        bindPartToggle(cbHat, ivHat, "Topi");
-        bindPartToggle(cbMouth, ivMouth, "Mulut");
-        bindPartToggle(cbMustache, ivMustache, "Kumis");
-        bindPartToggle(cbNose, ivNose, "Hidung");
-        bindPartToggle(cbShoes, ivShoes, "Sepatu");
+    private void showInstantToast(String message) {
+        if (currentToast != null) {
+            currentToast.cancel();
+        }
+        currentToast = Toast.makeText(this, message, Toast.LENGTH_SHORT);
+        currentToast.show();
     }
 
-    private void bindPartToggle(CheckBox checkBox, ImageView imageView, String partLabel) {
-        if (checkBox == null || imageView == null) {
+    /**
+     - Mengubah visibilitas ImageView bagian tubuh antara VISIBLE dan INVISIBLE
+     - agar posisi tata letak tetap konsisten.
+     */
+    private void applyPartVisibility(int index, boolean isVisible) {
+        if (partImageViews[index] != null) {
+            partImageViews[index].setVisibility(isVisible ? ImageView.VISIBLE : ImageView.INVISIBLE);
+        }
+    }
+
+    /**
+     - Menampilkan Toast dan menulis Log.d menggunakan nama khusus pada partLabels.
+     */
+    private void showPartFeedback(int index, boolean isChecked) {
+        String label = (index >= 0 && index < partLabels.length)
+                ? partLabels[index]
+                : getString(R.string.part_fallback_label);
+        int pesanResId = isChecked ? R.string.toast_part_shown : R.string.toast_part_hidden;
+        showInstantToast(getString(pesanResId, label));
+        Log.d(TAG, label + " -> " + (isChecked ? "VISIBLE" : "INVISIBLE"));
+    }
+
+    private void syncSelectAllState() {
+        if (cbSelectAll == null) {
             return;
         }
-        checkBox.setOnCheckedChangeListener((buttonView, isChecked) ->
-                applyPartState(checkBox, imageView, isChecked, partLabel)
-        );
+        boolean allChecked = true;
+        for (CheckBox cb : partCheckBoxes) {
+            if (cb != null && !cb.isChecked()) {
+                allChecked = false;
+                break;
+            }
+        }
+        isUpdatingFromParts = true;
+        cbSelectAll.setChecked(allChecked);
+        isUpdatingFromParts = false;
     }
 
-    private void applyPartState(CheckBox checkBox, ImageView imageView, boolean isChecked, String partLabel) {
-        if (checkBox != null && checkBox.isChecked() != isChecked) {
-            checkBox.setChecked(isChecked);
+    private void updateVisibleCounter() {
+        if (tvVisibleCount == null) {
+            return;
         }
-        if (imageView != null) {
-            imageView.setVisibility(isChecked ? View.VISIBLE : View.INVISIBLE);
+        int visibleCount = 0;
+        for (ImageView iv : partImageViews) {
+            if (iv != null && iv.getVisibility() == ImageView.VISIBLE) {
+                visibleCount++;
+            }
         }
-        if (partLabel != null) {
-            String statusText = isChecked ? "ditampilkan" : "disembunyikan";
-            Toast.makeText(this, partLabel + " " + statusText, Toast.LENGTH_SHORT).show();
-            Log.d(TAG, partLabel + " -> " + (isChecked ? "VISIBLE" : "INVISIBLE"));
-        }
+        tvVisibleCount.setText(getString(R.string.status_visible_format, visibleCount));
     }
 
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
-        if (cbArms != null) outState.putBoolean(KEY_ARMS, cbArms.isChecked());
-        if (cbEars != null) outState.putBoolean(KEY_EARS, cbEars.isChecked());
-        if (cbEyes != null) outState.putBoolean(KEY_EYES, cbEyes.isChecked());
-        if (cbEyebrows != null) outState.putBoolean(KEY_EYEBROWS, cbEyebrows.isChecked());
-        if (cbGlasses != null) outState.putBoolean(KEY_GLASSES, cbGlasses.isChecked());
-        if (cbHat != null) outState.putBoolean(KEY_HAT, cbHat.isChecked());
-        if (cbMouth != null) outState.putBoolean(KEY_MOUTH, cbMouth.isChecked());
-        if (cbMustache != null) outState.putBoolean(KEY_MUSTACHE, cbMustache.isChecked());
-        if (cbNose != null) outState.putBoolean(KEY_NOSE, cbNose.isChecked());
-        if (cbShoes != null) outState.putBoolean(KEY_SHOES, cbShoes.isChecked());
+        boolean[] states = new boolean[partCheckBoxes.length];
+        for (int i = 0; i < partCheckBoxes.length; i++) {
+            states[i] = partCheckBoxes[i] != null && partCheckBoxes[i].isChecked();
+        }
+        outState.putBooleanArray(KEY_CHECKED_STATES, states);
     }
 
+    // Log siklus hidup Activity untuk pemantauan di Logcat
     @Override
     protected void onStart() {
         super.onStart();

@@ -3,253 +3,314 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_cream"
-    android:orientation="horizontal"
-    android:padding="12dp">
+    android:orientation="vertical"
+    android:padding="@dimen/land_screen_padding">
 
-    <!-- Sisi Kiri: Area Karakter MrPotato -->
-    <FrameLayout
-        android:id="@+id/potatoCanvas"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_marginEnd="12dp"
-        android:layout_weight="1"
-        android:background="@color/card_white"
-        android:padding="8dp">
-
-        <ImageView
-            android:id="@+id/ivBody"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/img_body_desc"
-            android:scaleType="fitCenter"
-            android:src="@drawable/body" />
-
-        <ImageView
-            android:id="@+id/ivEars"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/img_ears_desc"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ears"
-            android:visibility="gone" />
-
-        <ImageView
-            android:id="@+id/ivArms"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/img_arms_desc"
-            android:scaleType="fitCenter"
-            android:src="@drawable/arms"
-            android:visibility="gone" />
-
-        <ImageView
-            android:id="@+id/ivShoes"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/img_shoes_desc"
-            android:scaleType="fitCenter"
-            android:src="@drawable/shoes"
-            android:visibility="gone" />
-
-        <ImageView
-            android:id="@+id/ivEyes"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/img_eyes_desc"
-            android:scaleType="fitCenter"
-            android:src="@drawable/eyes"
-            android:visibility="gone" />
-
-        <ImageView
-            android:id="@+id/ivEyebrows"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/img_eyebrows_desc"
-            android:scaleType="fitCenter"
-            android:src="@drawable/eyebrows"
-            android:visibility="gone" />
-
-        <ImageView
-            android:id="@+id/ivNose"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/img_nose_desc"
-            android:scaleType="fitCenter"
-            android:src="@drawable/nose"
-            android:visibility="gone" />
-
-        <ImageView
-            android:id="@+id/ivMustache"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/img_mustache_desc"
-            android:scaleType="fitCenter"
-            android:src="@drawable/mustache"
-            android:visibility="gone" />
-
-        <ImageView
-            android:id="@+id/ivMouth"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/img_mouth_desc"
-            android:scaleType="fitCenter"
-            android:src="@drawable/mouth"
-            android:visibility="gone" />
-
-        <ImageView
-            android:id="@+id/ivGlasses"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/img_glasses_desc"
-            android:scaleType="fitCenter"
-            android:src="@drawable/glasses"
-            android:visibility="gone" />
-
-        <ImageView
-            android:id="@+id/ivHat"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/img_hat_desc"
-            android:scaleType="fitCenter"
-            android:src="@drawable/hat"
-            android:visibility="gone" />
-    </FrameLayout>
-
-    <!-- Sisi Kanan: Header Profil + 10 CheckBox -->
+    <!-- Header Profil (lebih ringkas di lanskap) -->
     <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:orientation="vertical">
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/card_white"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/land_header_padding">
 
-        <!-- Header Profil -->
+        <ImageView
+            android:id="@+id/ivProfile"
+            android:layout_width="@dimen/land_profile_size"
+            android:layout_height="@dimen/land_profile_size"
+            android:contentDescription="@string/profile_photo_desc"
+            android:scaleType="centerCrop"
+            android:src="@drawable/foto_profil" />
+
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:background="@color/card_white"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="10dp">
+            android:layout_marginStart="@dimen/profile_spacing"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
-            <ImageView
-                android:id="@+id/ivProfile"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:contentDescription="@string/profile_photo_desc"
-                android:scaleType="centerCrop"
-                android:src="@drawable/foto_profil" />
-
-            <LinearLayout
-                android:layout_width="0dp"
+            <TextView
+                android:id="@+id/tvName"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:text="@string/creator_name"
+                android:textColor="@color/text_dark"
+                android:textSize="@dimen/text_creator_name"
+                android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/tvName"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/creator_name"
-                    android:textColor="@color/text_dark"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvNim"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/creator_nim"
-                    android:textColor="@color/text_muted"
-                    android:textSize="13sp" />
-            </LinearLayout>
+            <TextView
+                android:id="@+id/tvNim"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/creator_nim"
+                android:textColor="@color/text_muted"
+                android:textSize="@dimen/text_creator_nim" />
         </LinearLayout>
+    </LinearLayout>
 
-        <!-- Daftar 10 CheckBox Bagian Tubuh -->
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_marginTop="10dp"
+    <!-- Area Konten Utama Lanskap -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/land_screen_padding"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <!-- Sisi Kiri: Area Karakter MrPotato -->
+        <FrameLayout
+            android:id="@+id/potatoCanvas"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="@dimen/land_screen_padding"
             android:layout_weight="1"
             android:background="@color/card_white"
-            android:padding="8dp">
+            android:padding="@dimen/land_canvas_padding">
 
+            <!-- 1. Paling belakang -->
+            <ImageView
+                android:id="@+id/ivBody"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/img_body_desc"
+                android:scaleType="fitCenter"
+                android:src="@drawable/body" />
+
+            <!-- 2. Lapisan tengah -->
+            <ImageView
+                android:id="@+id/ivShoes"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/img_shoes_desc"
+                android:scaleType="fitCenter"
+                android:src="@drawable/shoes" />
+
+            <ImageView
+                android:id="@+id/ivArms"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/img_arms_desc"
+                android:scaleType="fitCenter"
+                android:src="@drawable/arms" />
+
+            <ImageView
+                android:id="@+id/ivEars"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/img_ears_desc"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ears" />
+
+            <!-- 3. Area wajah -->
+            <ImageView
+                android:id="@+id/ivMouth"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/img_mouth_desc"
+                android:scaleType="fitCenter"
+                android:src="@drawable/mouth" />
+
+            <ImageView
+                android:id="@+id/ivNose"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/img_nose_desc"
+                android:scaleType="fitCenter"
+                android:src="@drawable/nose" />
+
+            <ImageView
+                android:id="@+id/ivMustache"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/img_mustache_desc"
+                android:scaleType="fitCenter"
+                android:src="@drawable/mustache" />
+
+            <ImageView
+                android:id="@+id/ivEyes"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/img_eyes_desc"
+                android:scaleType="fitCenter"
+                android:src="@drawable/eyes" />
+
+            <ImageView
+                android:id="@+id/ivEyebrows"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/img_eyebrows_desc"
+                android:scaleType="fitCenter"
+                android:src="@drawable/eyebrows" />
+
+            <!-- 4. Paling depan -->
+            <ImageView
+                android:id="@+id/ivGlasses"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/img_glasses_desc"
+                android:scaleType="fitCenter"
+                android:src="@drawable/glasses" />
+
+            <ImageView
+                android:id="@+id/ivHat"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/img_hat_desc"
+                android:scaleType="fitCenter"
+                android:src="@drawable/hat" />
+        </FrameLayout>
+
+        <!-- Sisi Kanan: Kontrol Bagian Tubuh + 2 Kolom CheckBox -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.35"
+            android:background="@color/card_white"
+            android:orientation="vertical"
+            android:padding="@dimen/land_card_padding">
+
+            <!-- Judul Bagian & Counter -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <CheckBox
-                    android:id="@+id/cbArms"
-                    android:layout_width="match_parent"
+                <TextView
+                    android:id="@+id/tvSectionTitle"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="@string/part_arms"
-                    android:textColor="@color/text_dark" />
+                    android:layout_weight="1"
+                    android:text="@string/section_body_parts"
+                    android:textColor="@color/text_dark"
+                    android:textSize="@dimen/text_section_title"
+                    android:textStyle="bold" />
 
-                <CheckBox
-                    android:id="@+id/cbEars"
-                    android:layout_width="match_parent"
+                <TextView
+                    android:id="@+id/tvVisibleCount"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/part_ears"
-                    android:textColor="@color/text_dark" />
-
-                <CheckBox
-                    android:id="@+id/cbEyes"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/part_eyes"
-                    android:textColor="@color/text_dark" />
-
-                <CheckBox
-                    android:id="@+id/cbEyebrows"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/part_eyebrows"
-                    android:textColor="@color/text_dark" />
-
-                <CheckBox
-                    android:id="@+id/cbGlasses"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/part_glasses"
-                    android:textColor="@color/text_dark" />
-
-                <CheckBox
-                    android:id="@+id/cbHat"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/part_hat"
-                    android:textColor="@color/text_dark" />
-
-                <CheckBox
-                    android:id="@+id/cbMouth"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/part_mouth"
-                    android:textColor="@color/text_dark" />
-
-                <CheckBox
-                    android:id="@+id/cbMustache"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/part_mustache"
-                    android:textColor="@color/text_dark" />
-
-                <CheckBox
-                    android:id="@+id/cbNose"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/part_nose"
-                    android:textColor="@color/text_dark" />
-
-                <CheckBox
-                    android:id="@+id/cbShoes"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/part_shoes"
-                    android:textColor="@color/text_dark" />
+                    android:text="@string/status_visible_count"
+                    android:textColor="@color/text_muted"
+                    android:textSize="@dimen/text_caption" />
             </LinearLayout>
-        </ScrollView>
+
+            <!-- Baris Tampilkan Semua -->
+            <CheckBox
+                android:id="@+id/cbSelectAll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/land_compact_gap"
+                android:background="@color/surface_subtle"
+                android:checked="true"
+                android:minHeight="@dimen/land_min_touch_zero"
+                android:paddingHorizontal="@dimen/land_checkbox_pad_h"
+                android:paddingVertical="@dimen/land_checkbox_pad_v"
+                android:text="@string/toggle_select_all"
+                android:textColor="@color/text_dark"
+                android:textSize="@dimen/land_text_checkbox"
+                android:textStyle="bold" />
+
+            <!-- 2 Kolom CheckBox Bagian Tubuh -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="@dimen/land_compact_gap"
+                android:layout_weight="1"
+                android:baselineAligned="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- Kolom Kiri -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/land_col_gap"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <CheckBox
+                        android:id="@+id/cbArms"
+                        style="@style/MrPotatoPartCheckBoxLand"
+                        android:checked="true"
+                        android:text="@string/part_arms"
+                        android:textColor="@color/text_dark" />
+
+                    <CheckBox
+                        android:id="@+id/cbEars"
+                        style="@style/MrPotatoPartCheckBoxLand"
+                        android:checked="true"
+                        android:text="@string/part_ears"
+                        android:textColor="@color/text_dark" />
+
+                    <CheckBox
+                        android:id="@+id/cbEyes"
+                        style="@style/MrPotatoPartCheckBoxLand"
+                        android:checked="true"
+                        android:text="@string/part_eyes"
+                        android:textColor="@color/text_dark" />
+
+                    <CheckBox
+                        android:id="@+id/cbEyebrows"
+                        style="@style/MrPotatoPartCheckBoxLand"
+                        android:checked="true"
+                        android:text="@string/part_eyebrows"
+                        android:textColor="@color/text_dark" />
+
+                    <CheckBox
+                        android:id="@+id/cbGlasses"
+                        style="@style/MrPotatoPartCheckBoxLand"
+                        android:checked="true"
+                        android:text="@string/part_glasses"
+                        android:textColor="@color/text_dark" />
+                </LinearLayout>
+
+                <!-- Kolom Kanan -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/land_col_gap"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <CheckBox
+                        android:id="@+id/cbHat"
+                        style="@style/MrPotatoPartCheckBoxLand"
+                        android:checked="true"
+                        android:text="@string/part_hat"
+                        android:textColor="@color/text_dark" />
+
+                    <CheckBox
+                        android:id="@+id/cbMouth"
+                        style="@style/MrPotatoPartCheckBoxLand"
+                        android:checked="true"
+                        android:text="@string/part_mouth"
+                        android:textColor="@color/text_dark" />
+
+                    <CheckBox
+                        android:id="@+id/cbMustache"
+                        style="@style/MrPotatoPartCheckBoxLand"
+                        android:checked="true"
+                        android:text="@string/part_mustache"
+                        android:textColor="@color/text_dark" />
+
+                    <CheckBox
+                        android:id="@+id/cbNose"
+                        style="@style/MrPotatoPartCheckBoxLand"
+                        android:checked="true"
+                        android:text="@string/part_nose"
+                        android:textColor="@color/text_dark" />
+
+                    <CheckBox
+                        android:id="@+id/cbShoes"
+                        style="@style/MrPotatoPartCheckBoxLand"
+                        android:checked="true"
+                        android:text="@string/part_shoes"
+                        android:textColor="@color/text_dark" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 
 </LinearLayout>

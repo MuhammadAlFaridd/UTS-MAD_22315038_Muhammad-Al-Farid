@@ -4,6 +4,11 @@
     <string name="creator_nim">22315038</string>
     <string name="profile_photo_desc">Foto profil pembuat aplikasi</string>
 
+    <string name="section_body_parts">[Bagian Tubuh]</string>
+    <string name="toggle_select_all">Tampilkan Semua</string>
+    <string name="status_visible_count">10/10 Tampil</string>
+    <string name="status_visible_format">%1$d/10 Tampil</string>
+
     <string name="part_arms">Arms</string>
     <string name="part_ears">Ears</string>
     <string name="part_eyes">Eyes</string>
@@ -26,4 +31,10 @@
     <string name="img_mustache_desc">Kumis MrPotato</string>
     <string name="img_nose_desc">Hidung MrPotato</string>
     <string name="img_shoes_desc">Sepatu MrPotato</string>
+
+    <string name="toast_all_shown">Semua tubuh ditampilkan</string>
+    <string name="toast_all_hidden">Semua tubuh disembunyikan</string>
+    <string name="toast_part_shown">%1$s ditampilkan</string>
+    <string name="toast_part_hidden">%1$s disembunyikan</string>
+    <string name="part_fallback_label">Part</string>
 </resources>

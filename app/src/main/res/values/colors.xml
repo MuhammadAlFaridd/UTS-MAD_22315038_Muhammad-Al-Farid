@@ -4,6 +4,7 @@
     <color name="accent_amber">#FFA000</color>
     <color name="bg_cream">#FFF8E7</color>
     <color name="card_white">#FFFFFF</color>
+    <color name="surface_subtle">#F2F2F2</color>
     <color name="text_dark">#212121</color>
     <color name="text_muted">#616161</color>
     <color name="border_soft">#E0D6C8</color>
