@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="MrPotatoPartCheckBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingTop">@dimen/checkbox_padding_vertical</item>
+        <item name="android:paddingBottom">@dimen/checkbox_padding_vertical</item>
+        <item name="android:textSize">@dimen/text_checkbox</item>
+    </style>
+
+    <style name="MrPotatoPartCheckBoxLand" parent="MrPotatoPartCheckBox">
+        <item name="android:paddingTop">@dimen/land_checkbox_pad_v</item>
+        <item name="android:paddingBottom">@dimen/land_checkbox_pad_v</item>
+        <item name="android:textSize">@dimen/land_text_checkbox</item>
+    </style>
+</resources>
